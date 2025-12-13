@@ -1,30 +1,50 @@
 # 🤖 RoboLogic Academy
 
-**RoboLogic Academy** adalah platform edukasi interaktif berbasis web yang dirancang untuk mengajarkan logika dasar pemrograman dan robotika kepada siswa (SMP/SMK) atau pemula.
+**RoboLogic Academy** adalah platform edukasi interaktif berbasis web "Coding for Fun" yang dirancang khusus untuk anak-anak (SD/SMP) dan pemula.
 
-Aplikasi ini menggabungkan simulasi visual robot penjelajah Mars ("Rover") dengan konsep pemrograman blok (seperti Scratch) dan kode teks (Python-style), didukung oleh **Google Gemini AI** untuk menghasilkan level dan umpan balik cerdas.
+Misi kami adalah menjembatani celah antara logika bermain game dengan **logika pemrograman profesional**. Aplikasi ini mengajarkan fondasi Computer Science dan Robotika dasar melalui simulasi robot penjelajah Mars ("Rover") yang menyenangkan.
 
-![RoboLogic Screenshot](https://via.placeholder.com/800x400?text=RoboLogic+Academy+Preview)
+---
 
-## ✨ Fitur Utama
+## 📸 Galeri & Fitur Utama
 
-### 1. 🎮 Mode Kampanye & AI
-- **30+ Level Terstruktur**: Mulai dari gerakan dasar, parameter, hingga konsep Loop dan logika bersarang.
-- **Level Generator (AI)**: Jika level habis, AI (Gemini) akan membuatkan level baru secara otomatis sesuai tingkat keahlian pengguna.
-- **Sistem Kuis**: Setiap level dilengkapi materi edukasi dan kuis interaktif untuk menguji pemahaman konsep.
+Aplikasi ini menggunakan pendekatan bertahap: **Mainkan, Pahami, Kreasikan.**
 
-### 2. 🧩 Dua Mode Pemrograman
-- **Visual Block**: Susun blok perintah (`MAJU`, `BELOK`, `ULANGI`) secara *drag-and-drop*. Cocok untuk pemula.
-- **CLI / Text Editor**: Ketik kode sintaks ala Python (`rover.move(3)`) untuk pengguna tingkat lanjut. Kedua mode ini tersinkronisasi!
+### 1. Belajar Logika dengan Blok Visual
+Untuk pemula absolut, anak-anak dapat menyusun logika menggunakan sistem *Drag-and-Drop*. Tidak perlu takut salah ketik (Syntax Error), fokus sepenuhnya pada alur logika algoritma.
 
-### 3. 🛠️ Level Builder (Sandbox)
-- Buat tantanganmu sendiri menggunakan Editor Level.
-- Letakkan rintangan, item energi, posisi start, dan finish.
-- Simpan level buatanmu di browser (Local Storage) dan mainkan kapan saja.
+![Visual Block Coding](./images/blok_visual.png)
 
-### 4. 📟 Telemetri & Edukasi
-- **Sensor Panel**: Visualisasi data sensor robot (koordinat, arah hadap, deteksi jarak).
-- **Konsep CS**: Belajar tentang *Sequence*, *Loops*, *Debugging*, *Algorithms*, dan *Pattern Recognition*.
+### 2. Transisi ke Python (Mode Ketik)
+Siap untuk tantangan lebih? Mode ini memperkenalkan sintaks **Python** secara real-time. Apa yang disusun di blok visual bisa dilihat kode aslinya, atau anak bisa mengetik langsung perintah seperti `rover.move(3)`. Ini adalah pengenalan "Python for Fun" yang sempurna.
+
+![Python Editor Mode](./images/mode_ketik.png)
+
+### 3. Kuis Interaktif & Wawasan
+Setiap kali naik level atau menjumpai konsep baru (seperti Loop atau Function), sesi tanya jawab (Quiz Session) akan muncul. Ini memastikan anak tidak hanya menghafal pola, tapi benar-benar memahami konsep "Mengapa" di baliknya.
+
+![Question & Education Session](./images/question_session.png)
+
+### 4. Level Builder (Sandbox)
+Biarkan kreativitas anak berkembang! Di mode ini, mereka bisa merancang rintangan dan misi sendiri, lalu menantang teman atau diri sendiri untuk menyelesaikannya.
+
+![Level Builder](./images/level_builder.png)
+
+---
+
+## 🗺️ Kurikulum & AI Generator
+
+RoboLogic Academy menggabungkan kurikulum terstruktur dengan kecerdasan buatan:
+
+1.  **30 Level Fondasi (Handcrafted)**
+    *   Level 1-30 didesain secara manual oleh instruktur untuk mengajarkan konsep secara bertahap.
+    *   Mulai dari gerakan dasar, belokan, pola berulang (Loop), hingga logika bersarang (Nested Loop) dan optimasi algoritma.
+    *   Tingkat kesulitan naik secara perlahan agar anak tidak merasa frustrasi.
+
+2.  **Infinite Levels (Powered by Gemini AI)**
+    *   Setelah lulus Level 30 ("Wisuda Akademi"), tantangan tidak berakhir!
+    *   **Google Gemini AI** akan men-generate level baru secara otomatis tanpa batas.
+    *   AI menyesuaikan tingkat kesulitan berdasarkan performa anak di level sebelumnya.
 
 ---
 
@@ -32,85 +52,61 @@ Aplikasi ini menggabungkan simulasi visual robot penjelajah Mars ("Rover") denga
 
 - **Frontend**: React 18, TypeScript, Vite
 - **Styling**: Tailwind CSS
-- **AI Integration**: Google Gemini API (`@google/genai`)
-- **Containerization**: Docker & Nginx
+- **AI Engine**: Google Gemini API (`@google/genai`)
+- **Infrastructure**: Docker & Nginx
 
 ---
 
 ## 🚀 Cara Instalasi (Menggunakan Docker)
 
-Cara termudah untuk menjalankan aplikasi ini adalah menggunakan Docker. Pastikan [Docker Desktop](https://www.docker.com/products/docker-desktop/) sudah terinstall di komputer Anda.
+Cara termudah untuk menjalankan aplikasi ini di komputer lokal adalah menggunakan Docker.
 
-### 1. Clone Repository
-Unduh kode sumber proyek ini:
-```bash
-git clone https://github.com/username-anda/robologic-academy.git
-cd robologic-academy
-```
+### Prasyarat
+- Install [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
-### 2. Dapatkan API Key Gemini
-Aplikasi ini membutuhkan API Key dari Google Gemini untuk fitur AI (membuat level & feedback).
-1. Kunjungi [Google AI Studio](https://aistudio.google.com/).
-2. Buat API Key baru (Gratis).
+### Langkah Instalasi
 
-### 3. Konfigurasi Environment
-Buat file `.env` dari contoh yang disediakan:
-```bash
-cp .env.example .env
-```
-Buka file `.env` dan masukkan API Key Anda:
-```env
-GEMINI_API_KEY=masukkan_api_key_anda_disini
-```
-
-### 4. Jalankan dengan Docker Compose
-Jalankan perintah berikut di terminal:
-```bash
-docker-compose up -d --build
-```
-
-### 5. Buka Aplikasi
-Buka browser dan akses:
-👉 **http://localhost:8080**
-
----
-
-## 💻 Cara Instalasi Manual (Node.js)
-
-Jika Anda ingin mengembangkan (develop) aplikasi ini tanpa Docker:
-
-1. Pastikan **Node.js** (v18+) terinstall.
-2. Install dependencies:
+1. **Clone Repository**
    ```bash
-   npm install
+   git clone https://github.com/username-anda/robologic-academy.git
+   cd robologic-academy
    ```
-3. Set API Key (Linux/Mac):
+
+2. **Setup API Key (Penting untuk Level 30+)**
+   Aplikasi ini membutuhkan API Key Google Gemini untuk fitur generate level setelah level 30.
+   - Dapatkan key gratis di [Google AI Studio](https://aistudio.google.com/).
+   - Copy file contoh environment:
+     ```bash
+     cp .env.example .env
+     ```
+   - Masukkan key ke dalam file `.env`:
+     ```env
+     GEMINI_API_KEY=masukkan_api_key_anda_disini
+     ```
+
+3. **Jalankan Aplikasi**
    ```bash
-   export API_KEY=kunci_rahasia_anda
+   docker-compose up -d --build
    ```
-   *(Atau buat file `.env.local` dan isi `VITE_API_KEY=...` lalu sesuaikan `vite.config.ts`)*
-4. Jalankan mode development:
-   ```bash
-   npm run dev
-   ```
-5. Akses di `http://localhost:5173`.
+
+4. **Mulai Bermain**
+   Buka browser dan akses:
+   👉 **http://localhost:8080**
 
 ---
 
 ## 📚 Panduan Bermain
 
-1. **Pilih Misi**: Mulai dari Level 1 di mode Campaign.
-2. **Analisa**: Lihat posisi Robot (🤖), Target (🏁), dan Energi (⚡).
-3. **Susun Kode**:
-   - Gunakan panel kiri untuk menyusun blok perintah.
-   - Atau ketik perintah di tab "Mode Ketik".
-4. **Eksekusi**: Tekan tombol `▶ EKSEKUSI`.
-5. **Menang**: Robot harus mengambil semua Energi dan berhenti tepat di Target.
+1. **Analisa Misi**: Lihat posisi Robot (🤖), Target (🏁), dan Energi (⚡).
+2. **Rancang Algoritma**: Pikirkan langkah apa yang paling efisien. Apakah ada pola yang berulang? Gunakan `Loop`.
+3. **Coding**: Gunakan Blok atau ketik kode Python.
+4. **Debug**: Jika robot menabrak, baca pesan error, perbaiki kodenya, dan coba lagi.
+5. **Menang**: Ambil semua energi dan berhenti tepat di target.
 
 ---
 
 ## 🤝 Kontribusi
 
-Proyek ini bersifat Open Source untuk tujuan edukasi. Silakan Fork dan buat Pull Request jika ingin menambahkan fitur baru!
+Proyek ini bersifat Open Source. Kami sangat menghargai kontribusi berupa perbaikan bug, ide level baru, atau materi edukasi tambahan.
 
 License: MIT
