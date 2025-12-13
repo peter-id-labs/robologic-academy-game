@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  robologic:
+    container_name: robologic_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Mengirimkan API Key saat proses build (Vite membutuhkannya untuk bake-in)
+        - API_KEY=${GEMINI_API_KEY}
+    ports:
+      - "8080:80"
+    restart: always
+    environment:
+      # Cadangan jika runtime membutuhkannya (meski aplikasi ini client-side)
+      - API_KEY=${GEMINI_API_KEY}
